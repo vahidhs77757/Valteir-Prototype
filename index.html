@@ -199,6 +199,78 @@
   .modal-note{
     font-size:11.5px; color:#5c584f; text-align:center; margin-top:18px; line-height:1.8;
   }
+
+  /* ---------- NEW: price + verified badge on cards ---------- */
+  .price-tag{
+    font-family:'JetBrains Mono', monospace; font-size:16px; font-weight:700; color:var(--gold-bright);
+    margin: 6px 0 10px 0;
+  }
+  .verified-badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--success);
+    background: rgba(127,166,107,0.1); border:1px solid rgba(127,166,107,0.3);
+    padding:3px 10px; border-radius:20px; margin-bottom:10px;
+  }
+
+  /* ---------- NEW: personal profile dashboard ---------- */
+  .profile-card{
+    background: linear-gradient(135deg, #171A21, #12151B);
+    border:1px solid var(--border); border-radius:18px; padding:22px 24px; margin-bottom:22px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .profile-avatar{
+    width:56px; height:56px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(145deg, var(--gold-bright), var(--gold));
+    color:#1a1408; font-weight:800; font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .profile-main{ flex:1; min-width:200px; }
+  .profile-name{ font-size:15.5px; font-weight:700; margin-bottom:2px; }
+  .profile-tier{ font-size:12px; color:var(--gold-bright); margin-bottom:10px; }
+  .profile-stats{ display:flex; gap:22px; flex-wrap:wrap; }
+  .profile-stat .n{ font-family:'JetBrains Mono'; font-size:17px; font-weight:700; color:var(--ivory); }
+  .profile-stat .l{ font-size:11px; color:var(--muted); margin-top:2px; }
+  .profile-referrers{
+    width:100%; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);
+    font-size:12px; color:var(--muted);
+  }
+  .profile-referrers b{ color:var(--ivory); font-weight:600; }
+
+  /* ---------- NEW: detail page ---------- */
+  #detail{ display:none; opacity:0; transition:opacity .5s ease; max-width:640px; margin:0 auto; padding:36px 20px 70px; }
+  .back-btn{
+    display:inline-flex; align-items:center; gap:6px; color:var(--muted); font-size:13px;
+    cursor:pointer; margin-bottom:22px; background:none; border:none; font-family:'Vazirmatn';
+  }
+  .detail-photo{
+    width:100%; height:220px; border-radius:16px; margin-bottom:22px;
+    display:flex; align-items:center; justify-content:center; font-size:44px;
+    border:1px solid var(--border);
+  }
+  .detail-tag{ font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .detail-title{ font-size:22px; font-weight:800; margin-bottom:12px; line-height:1.4; }
+  .detail-price{ font-family:'JetBrains Mono'; font-size:24px; color:var(--gold-bright); font-weight:700; margin-bottom:16px; }
+  .detail-desc{ font-size:14px; color:#b3ada0; line-height:1.9; margin-bottom:24px; }
+  .spec-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:26px; }
+  .spec-item{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .spec-item .l{ font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .spec-item .v{ font-size:13.5px; font-weight:600; }
+  .action-list{ margin-top:8px; }
+  .action-list .section-title{ margin-bottom:14px; }
+  .action-row{
+    width:100%; text-align:right; background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:15px 16px; margin-bottom:10px; color:var(--ivory); font-family:'Vazirmatn'; font-size:13.5px;
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:.15s;
+  }
+  .action-row:hover{ border-color: rgba(201,162,39,0.4); }
+  .action-row .arrow{ color:var(--gold); font-size:15px; }
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--panel-2); border:1px solid rgba(201,162,39,0.35); color:var(--ivory);
+    padding:12px 22px; border-radius:30px; font-size:13px; opacity:0; pointer-events:none;
+    transition:.35s ease; z-index:80; white-space:nowrap;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -236,6 +308,21 @@
     </div>
   </div>
 
+  <div class="profile-card">
+    <div class="profile-avatar">و.ح</div>
+    <div class="profile-main">
+      <div class="profile-name">پروفایل و اعتبار شما در شبکه</div>
+      <div class="profile-tier">سطح توان: بنیان‌گذار — درجه ۳ از ۳</div>
+      <div class="profile-stats">
+        <div class="profile-stat"><div class="n">۴</div><div class="l">معاملات تکمیل‌شده</div></div>
+        <div class="profile-stat"><div class="n">۲</div><div class="l">معاملات در جریان</div></div>
+        <div class="profile-stat"><div class="n">۹۲٪</div><div class="l">امتیاز اعتبار</div></div>
+        <div class="profile-stat"><div class="n">۲</div><div class="l">عضو معرفی‌شده</div></div>
+      </div>
+      <div class="profile-referrers">اعضای معرفی‌شده توسط شما: <b>رضا. م</b> (فعال) · <b>سینا. ک</b> (در انتظار تایید)</div>
+    </div>
+  </div>
+
   <div class="status-row">
     <div class="status-chip"><div class="label">سطح اعتماد</div><div class="value">بنیان‌گذار</div></div>
     <div class="status-chip"><div class="label">معرفی‌های موفق</div><div class="value">۲</div></div>
@@ -248,12 +335,13 @@
     <div class="opp-icon">🏔️</div>
     <div class="opp-body">
       <div class="opp-top"><div class="opp-name">سهم واگذاری در یک معدن فعال — شمال کشور</div><div class="opp-tag">معدن و دارایی صنعتی</div></div>
-      <div class="opp-desc">فرصت مشارکت در واگذاری بخشی از سهام یک واحد معدنی فعال. جزئیات مالی و حقوقی صرفاً پس از ابراز علاقه و تایید طرفین در اختیار قرار می‌گیرد.</div>
+      <div class="price-tag">۱۸۰ میلیارد تومان <span style="color:#5c584f; font-size:11px; font-weight:400;">(تخمینی)</span></div>
+      <div class="verified-badge">✓ تایید شده توسط یکی از اعضای شبکه</div>
+      <div class="opp-desc">فرصت مشارکت در واگذاری بخشی از سهام یک واحد معدنی فعال. جزئیات مالی و حقوقی صرفاً پس از بررسی و ارزیابی در اختیار قرار می‌گیرد.</div>
       <div class="opp-foot">
         <div class="vouch"><span class="dot"></span> معرفی‌شده توسط یک عضو بنیان‌گذار</div>
-        <button class="btn-outline">ابراز علاقه محرمانه</button>
+        <button class="btn-outline" onclick="openDetail(0)">بررسی و ارزیابی</button>
       </div>
-      <div class="disclosure-note">🔒 نام‌ها و ارقام دقیق، مرحله‌ای و پس از تایید علاقه افشا می‌شود.</div>
     </div>
   </div>
 
@@ -261,25 +349,41 @@
     <div class="opp-icon">🏗️</div>
     <div class="opp-body">
       <div class="opp-top"><div class="opp-name">زمین تجاری با موقعیت راهبردی — حومه تهران</div><div class="opp-tag">املاک خصوصی</div></div>
+      <div class="price-tag">۴۵ میلیارد تومان</div>
+      <div class="verified-badge">✓ تایید شده توسط یکی از اعضای شبکه</div>
       <div class="opp-desc">ملکی که هنوز به‌صورت عمومی عرضه نشده و صرفاً از طریق یک رابطه شخصی و مورد اعتماد قابل دسترسی است.</div>
       <div class="opp-foot">
         <div class="vouch"><span class="dot"></span> معرفی‌شده توسط یک عضو بنیان‌گذار</div>
-        <button class="btn-outline">ابراز علاقه محرمانه</button>
+        <button class="btn-outline" onclick="openDetail(1)">بررسی و ارزیابی</button>
       </div>
-      <div class="disclosure-note">🔒 آدرس دقیق و قیمت، پس از احراز جدیت طرفین ارائه می‌شود.</div>
     </div>
   </div>
 
   <div class="opp-card">
-    <div class="opp-icon">✦</div>
+    <div class="opp-icon">🌳</div>
     <div class="opp-body">
-      <div class="opp-top"><div class="opp-name">درخواست خرید طلای فیزیکی — حجم بالا</div><div class="opp-tag">فلزات گران‌بها</div></div>
-      <div class="opp-desc">یکی از اعضا به‌دنبال تامین‌کننده‌ای قابل‌اعتماد برای یک معامله حجیم است. هویت طرفین تا مرحله نهایی محرمانه می‌ماند.</div>
+      <div class="opp-top"><div class="opp-name">زمین با متراژ بالا — منطقه کیاسر</div><div class="opp-tag">املاک و اراضی</div></div>
+      <div class="price-tag">۶۵ میلیارد تومان</div>
+      <div class="verified-badge">✓ تایید شده توسط یکی از اعضای شبکه</div>
+      <div class="opp-desc">زمینی با متراژ بالا و موقعیت مناسب در منطقه کیاسر، با قابلیت تغییر کاربری. اطلاعات دقیق سند و موقعیت پس از بررسی و ارزیابی ارائه می‌شود.</div>
+      <div class="opp-foot">
+        <div class="vouch"><span class="dot"></span> معرفی‌شده توسط یک عضو بنیان‌گذار</div>
+        <button class="btn-outline" onclick="openDetail(2)">بررسی و ارزیابی</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-icon">🚙</div>
+    <div class="opp-body">
+      <div class="opp-top"><div class="opp-name">تویوتا مدل ۲۰۲۶ — وارداتی، صفر کیلومتر</div><div class="opp-tag">خودروی وارداتی</div></div>
+      <div class="price-tag">۳۰ میلیارد تومان</div>
+      <div class="verified-badge">✓ تایید شده توسط یکی از اعضای شبکه</div>
+      <div class="opp-desc">خودروی صفر کیلومتر، ترخیص‌شده با اسناد کامل، تحویل فوری. یکی از اعضا مایل به واگذاری است.</div>
       <div class="opp-foot">
         <div class="vouch"><span class="dot"></span> نیازمندی مستقیم یک عضو</div>
-        <button class="btn-outline">ابراز علاقه محرمانه</button>
+        <button class="btn-outline" onclick="openDetail(3)">بررسی و ارزیابی</button>
       </div>
-      <div class="disclosure-note">🔒 اطلاعات تماس صرفاً با هماهنگی هر دو طرف به اشتراک گذاشته می‌شود.</div>
     </div>
   </div>
 
@@ -290,67 +394,100 @@
   </div>
 </div>
 
-<!-- ===== STAGED DISCLOSURE MODAL ===== -->
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <div class="modal-close" onclick="closeModal()">✕</div>
-    <div class="modal-title">علاقه شما ثبت شد</div>
-    <div class="modal-sub">اطلاعات این فرصت به‌صورت مرحله‌ای و صرفاً پس از تایید متقابل دو طرف افشا می‌شود — نه یکجا و نه پیش از موعد.</div>
+<!-- ===== DETAIL VIEW ===== -->
+<div id="detail">
+  <button class="back-btn" onclick="closeDetail()">→ بازگشت به فهرست فرصت‌ها</button>
+  <div class="detail-photo" id="detailPhoto"></div>
+  <div class="detail-tag" id="detailTag"></div>
+  <div class="detail-title" id="detailTitle"></div>
+  <div class="detail-price" id="detailPrice"></div>
+  <div class="verified-badge">✓ تایید شده توسط یکی از اعضای شبکه</div>
+  <div class="detail-desc" id="detailDesc"></div>
+  <div class="spec-grid" id="detailSpecs"></div>
 
-    <div class="stage">
-      <div class="stage-col">
-        <div class="stage-dot done">✓</div>
-        <div class="stage-connector"></div>
-      </div>
-      <div class="stage-body">
-        <div class="stage-name">مرحله اول — ثبت علاقه</div>
-        <div class="stage-desc">علاقه شما به‌صورت محرمانه برای هماهنگ‌کننده شبکه ثبت شد. هویت شما در این مرحله برای طرف مقابل افشا نمی‌شود.</div>
-        <span class="stage-badge">انجام شد</span>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="stage-col">
-        <div class="stage-dot active">۲</div>
-        <div class="stage-connector"></div>
-      </div>
-      <div class="stage-body">
-        <div class="stage-name">مرحله دوم — بررسی تناسب</div>
-        <div class="stage-desc">هماهنگ‌کننده شبکه، تناسب شما با این فرصت را بررسی و با طرف مقابل هماهنگ می‌کند. در صورت تایید، جزئیات کلی‌تر (بدون نام و رقم دقیق) در اختیار شما قرار می‌گیرد.</div>
-        <span class="stage-badge locked">در انتظار هماهنگی</span>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="stage-col">
-        <div class="stage-dot">۳</div>
-      </div>
-      <div class="stage-body">
-        <div class="stage-name">مرحله سوم — معرفی مستقیم</div>
-        <div class="stage-desc">تنها در صورت تایید صریح هر دو طرف، معرفی مستقیم و اطلاعات کامل — شامل نام، رقم دقیق و مسیر تماس — به‌صورت هم‌زمان برای هر دو طرف ارسال می‌شود.</div>
-        <span class="stage-badge locked">قفل — مشروط به تایید طرفین</span>
-      </div>
-    </div>
-
-    <button class="btn-gold modal-cta" onclick="closeModal()">متوجه شدم</button>
-    <div class="modal-note">این شبکه هیچ‌گاه اطلاعات را بدون رضایت صریح شما با شخص دیگری در میان نمی‌گذارد.</div>
+  <div class="action-list">
+    <div class="section-title">مراحل بعدی</div>
+    <button class="action-row" onclick="showToast('درخواست شما برای ارزیابی توسط کارشناس حقوقی شخصی ثبت شد.')"><span>ارزیابی توسط کارشناس حقوقی شخصی</span><span class="arrow">‹</span></button>
+    <button class="action-row" onclick="showToast('درخواست شما برای ارزیابی توسط کارشناس حقوقی شبکه ثبت شد.')"><span>ارزیابی توسط کارشناس حقوقی شبکه</span><span class="arrow">‹</span></button>
+    <button class="action-row" onclick="showToast('اطلاعات نحوه تسویه‌حساب و پرداخت برای شما ارسال خواهد شد.')"><span>اطلاع از نحوه تسویه‌حساب و پرداخت</span><span class="arrow">‹</span></button>
+    <button class="action-row" onclick="showToast('درخواست اعتبار شما برای بررسی اعضای شبکه ثبت شد.')"><span>درخواست اعتبار از اعضای شبکه</span><span class="arrow">‹</span></button>
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-function openModal(){
-  const ov = document.getElementById('overlay');
-  ov.classList.add('show');
-  requestAnimationFrame(()=> ov.classList.add('visible'));
+const OPPS = [
+  {
+    icon:'🏔️', tag:'معدن و دارایی صنعتی',
+    title:'سهم واگذاری در یک معدن فعال — شمال کشور',
+    price:'۱۸۰ میلیارد تومان (تخمینی)',
+    desc:'فرصت مشارکت در واگذاری بخشی از سهام یک واحد معدنی فعال در استان مازندران. مالک به‌دنبال بازآرایی سبد دارایی خود است و آماده مذاکره با یک شریک جدی و قابل‌اعتماد است.',
+    specs:[['نوع دارایی','سهم مشارکت در معدن'],['درصد واگذاری','۲۵٪'],['وضعیت مجوز','پروانه بهره‌برداری معتبر'],['موقعیت','استان مازندران']],
+    grad:'linear-gradient(135deg, #2a2318, #171a10)'
+  },
+  {
+    icon:'🏗️', tag:'املاک خصوصی',
+    title:'زمین تجاری با موقعیت راهبردی — حومه تهران',
+    price:'۴۵ میلیارد تومان',
+    desc:'ملکی که هنوز به‌صورت عمومی عرضه نشده و صرفاً از طریق یک رابطه شخصی و مورد اعتماد قابل دسترسی است. دسترسی مستقیم به بزرگراه اصلی و سند تک‌برگ.',
+    specs:[['متراژ','۲٬۲۰۰ مترمربع'],['کاربری','تجاری - اداری'],['سند','تک‌برگ، آماده انتقال'],['دسترسی','بزرگراه اصلی']],
+    grad:'linear-gradient(135deg, #1c2420, #12161a)'
+  },
+  {
+    icon:'🌳', tag:'املاک و اراضی',
+    title:'زمین با متراژ بالا — منطقه کیاسر',
+    price:'۶۵ میلیارد تومان',
+    desc:'زمینی با متراژ بالا و موقعیت مناسب در منطقه کیاسر، نزدیک جاده اصلی، با قابلیت تغییر کاربری. آب و برق در محل موجود است.',
+    specs:[['متراژ','۱۲٬۰۰۰ مترمربع'],['کاربری','کشاورزی - قابل تغییر'],['موقعیت','نزدیک جاده اصلی کیاسر'],['امکانات','آب و برق موجود']],
+    grad:'linear-gradient(135deg, #1a2418, #10160f)'
+  },
+  {
+    icon:'🚙', tag:'خودروی وارداتی',
+    title:'تویوتا مدل ۲۰۲۶ — وارداتی، صفر کیلومتر',
+    price:'۳۰ میلیارد تومان',
+    desc:'خودروی صفر کیلومتر، ترخیص‌شده با اسناد کامل گمرکی، آماده تحویل فوری. یکی از اعضای شبکه مایل به واگذاری است.',
+    specs:[['مدل','تویوتا لندکروزر GXR - ۲۰۲۶'],['کارکرد','صفر کیلومتر'],['رنگ','مشکی'],['وضعیت اسناد','ترخیص‌شده، کامل']],
+    grad:'linear-gradient(135deg, #241c14, #16110c)'
+  }
+];
+
+function openDetail(i){
+  const o = OPPS[i];
+  document.getElementById('detailPhoto').style.background = o.grad;
+  document.getElementById('detailPhoto').textContent = o.icon;
+  document.getElementById('detailTag').textContent = o.tag;
+  document.getElementById('detailTitle').textContent = o.title;
+  document.getElementById('detailPrice').textContent = o.price;
+  document.getElementById('detailDesc').textContent = o.desc;
+  const grid = document.getElementById('detailSpecs');
+  grid.innerHTML = o.specs.map(s => `<div class="spec-item"><div class="l">${s[0]}</div><div class="v">${s[1]}</div></div>`).join('');
+
+  document.getElementById('member').style.display = 'none';
+  const d = document.getElementById('detail');
+  d.style.display = 'block';
+  requestAnimationFrame(()=> d.style.opacity = '1');
+  window.scrollTo(0,0);
 }
-function closeModal(){
-  const ov = document.getElementById('overlay');
-  ov.classList.remove('visible');
-  setTimeout(()=> ov.classList.remove('show'), 300);
+
+function closeDetail(){
+  const d = document.getElementById('detail');
+  d.style.opacity = '0';
+  setTimeout(()=>{
+    d.style.display = 'none';
+    document.getElementById('member').style.display = 'block';
+    window.scrollTo(0,0);
+  }, 350);
 }
-document.querySelectorAll('.opp-card .btn-outline').forEach(btn=>{
-  btn.addEventListener('click', openModal);
-});
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
 
 function unlock(){
   const crest = document.getElementById('crest');
